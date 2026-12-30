@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="陈跃（Yue Chen），大模型推理加速工程师。专注 SGLang、长上下文推理、稀疏注意力和模型量化部署。">
+<title>陈跃 · Yue Chen — 大模型推理加速工程师</title>
+<link rel="stylesheet" href="style.css">
+<script src="prefix.js" defer></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="站点导航">
+<a class="brand" href="#top"><span class="mark" aria-hidden="true">跃</span> 陈跃 <span lang="en">Yue Chen</span></a>
+<div class="links"><a href="#projects">推理项目</a><a href="#experience">工作经历</a><a href="#research">研究与代码</a></div>
+<a class="github" href="https://github.com/chenyuege">GitHub ↗</a>
+</nav></header>
+<main id="top" class="wrap">
+<section class="hero">
+<div class="intro">
+<p class="eyebrow">LLM INFERENCE ENGINEER</p>
+<h1>陈跃 <em>Yue Chen</em></h1>
+<h2>大模型推理加速工程师</h2>
+<p class="bio">我在海光信息优化大模型推理。沿着请求追踪 CPU 调度、DCU 计算和跨节点通信，缩短长请求的首 Token 等待时间，提高解码吞吐。</p>
+<a class="button" href="#projects">查看项目经历 <span>↓</span></a>
+<a class="source" href="https://github.com/chenyuege?tab=repositories">公开代码 ↗</a>
+</div>
+<figure aria-labelledby="demo-title">
+<div class="figcap"><h2 id="demo-title">KV 缓存前缀复用</h2><span>INTERACTIVE</span></div>
+<p>三个请求共享同一段开头，拖动滑块查看需要预填充的 Token 数。</p>
+<div id="grid" aria-hidden="true"></div>
+<div class="legend"><span>复用缓存</span><span>需要计算</span></div>
+<label for="prefix">共享前缀长度 <output for="prefix" id="size"></output></label>
+<input type="range" min="0" max="16" value="12" id="prefix">
+<div class="figfoot"><span id="sample" aria-live="polite"></span><strong id="saving"></strong></div>
+<figcaption>示意计算：每个请求 16 个 Token，首条从头计算，后两条复用前缀。</figcaption>
+</figure>
+</section>
+<section class="block" id="projects">
+<div class="sectionhead"><h2>推理项目</h2><span>INFERENCE PROJECTS</span></div>
+<article><div><h3>长上下文推理优化</h3><small>MiniMax · SGLang</small></div>
+<p>负责推理服务的预填充与解码分离部署。通过复用解码端的 KV 缓存减少跨节点传输，并针对长请求中的重复生成，排查注意力算子随批量变化而切换的计算路径。</p></article>
+<article><div><h3>投机解码加速</h3><small>Qwen · DFlash2</small></div>
+<p>按目标模型接受的 Token 回放线性注意力状态，减少投机解码的状态存储开销。让草稿模型在写入缓存时只计算 K、V 投影，省去这一步的 Q 投影。</p></article>
+<article><div><h3>稀疏注意力与跨节点缓存</h3><small>HIP · RoCE</small></div>
+<p>在 SGLang 原型中实现稀疏选块和跨层预取，开发 HIP 稀疏注意力算子。通过三层原型验证预填充、解码和缓存换页，用双节点读写测试排查完成队列的可见性问题。</p></article>
+<article><div><h3>图文检索推理</h3><small>Multimodal inference</small></div>
+<p>针对图文混合请求，优化多模态注意力、线性注意力算子和卡间数据传输。把模型部署和压测步骤整理成可重复执行的指南。</p></article>
+</section>
+<section class="block" id="experience">
+<div class="sectionhead"><h2>工作经历</h2><span>EXPERIENCE</span></div>
+<article><div><h3>海光信息</h3><small>2025.11 — 至今</small></div><p><b>大模型推理优化工程师</b><br>在海光 DCU 上适配 Qwen、MiniMax、Spark 等模型，负责多节点部署、算子优化和精度回归，也参与 DiT 视频生成模型的量化与验证。</p></article>
+<article><div><h3>地平线</h3><small>2022.07 — 2025.11</small></div><p><b>模型量化部署工程师</b><br>支持车企和智驾供应商把感知模型部署到征程平台，完成量化感知训练、精度调优与板端验证，推进车型量产。</p></article>
+</section>
+<section class="block" id="research">
+<div class="sectionhead"><h2>研究与代码</h2><span>RESEARCH &amp; CODE</span></div>
+<article><div><h3>中国科学院大学</h3><small>2019.09 — 2022.06</small></div><p><b>控制理论与控制工程硕士</b><br>研究散斑自相关与生成对抗网络在非视域成像中的应用，发表 EI 收录论文 <i>Robust Speckle-Autocorrelation Non-Line-of-Sight Imaging with GANs</i>。</p></article>
+<article><div><h3>非视距成像复现</h3><small>Light-cone transform</small></div><p>复现并改写基于光锥变换的共焦非视距成像算法。<br><a href="https://github.com/chenyuege/C-NLOS-imaging-based-on-LCT">在 GitHub 查看代码 ↗</a></p></article>
+</section>
+</main>
+<footer class="wrap"><a href="https://github.com/chenyuege">@chenyuege ↗</a><a href="#top">返回顶部 ↑</a></footer>
+</body></html>
+
